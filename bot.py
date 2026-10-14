@@ -34,7 +34,7 @@ from telegram.ext import (
 
 LOGGER = logging.getLogger("anymodel_bot")
 API_URL = "https://anymodel.org/v1/chat/completions"
-DEFAULT_MODEL = "cc/claude-opus-5"
+DEFAULT_MODEL = "cc/claude-opus-5-5"
 DEFAULT_SYSTEM_PROMPT = (
     "Ты полезный собеседник в Telegram. Отвечай по-русски, если пользователь "
     "не попросил другой язык. Отвечай ясно и по существу. "
