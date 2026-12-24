@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d4fa8">
+<title>Квест по Кирову</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23d42a22'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%231d4fa8'/%3E%3C/svg%3E">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" data-stage="start">
+  <div id="view">
+    <svg id="map" role="img" aria-label="Карта центра Кирова"></svg>
+    <div id="lens" aria-hidden="true"><img id="photo" alt=""></div>
+    <svg id="ring" aria-hidden="true"></svg>
+    <button id="doll" type="button" aria-label="Дымковская барышня с подарком">
+      <svg viewBox="0 0 400 500" aria-hidden="true">
+        <defs>
+          <clipPath id="skirt"><path d="M200 214C130 226 78 350 52 462q148 44 296 0C322 350 270 226 200 214Z"/></clipPath>
+        </defs>
+        <ellipse cx="200" cy="482" rx="160" ry="13" fill="#143a80"/>
+        <!-- юбка -->
+        <path d="M200 214C130 226 78 350 52 462q148 44 296 0C322 350 270 226 200 214Z" fill="#fff"/>
+        <g clip-path="url(#skirt)">
+          <g fill="none" stroke-width="9">
+            <g stroke="#d42a22"><circle cx="112" cy="356" r="34"/><circle cx="288" cy="356" r="34"/></g>
+            <circle cx="200" cy="366" r="38" stroke="#0d7a4f"/>
+          </g>
+          <g fill="#f7b417"><circle cx="112" cy="356" r="21"/><circle cx="288" cy="356" r="21"/></g>
+          <circle cx="200" cy="366" r="24" fill="#f07a1a"/>
+          <g fill="#1b1a33"><circle cx="112" cy="356" r="8"/><circle cx="288" cy="356" r="8"/><circle cx="200" cy="366" r="9"/></g>
+          <g fill="#1d4fa8"><circle cx="156" cy="318" r="7"/><circle cx="244" cy="318" r="7"/><circle cx="156" cy="404" r="7"/><circle cx="244" cy="404" r="7"/><circle cx="72" cy="404" r="7"/><circle cx="328" cy="404" r="7"/><circle cx="200" cy="310" r="7"/></g>
+          <g fill="none" stroke-linecap="round" stroke-width="8">
+            <path d="M40 424q160 46 320 0" stroke="#d42a22"/>
+          </g>
+        </g>
+        <!-- оборка -->
+        <g id="frill"></g>
+        <!-- рукава и кофта -->
+        <path d="M150 172q50-26 100 0l10 62q-60 26-120 0Z" fill="#d42a22"/>
+        <circle cx="138" cy="196" r="33" fill="#d42a22"/><circle cx="262" cy="196" r="33" fill="#d42a22"/>
+        <g fill="#f7b417"><circle cx="126" cy="184" r="5"/><circle cx="146" cy="190" r="5"/><circle cx="130" cy="207" r="5"/><circle cx="274" cy="184" r="5"/><circle cx="254" cy="190" r="5"/><circle cx="270" cy="207" r="5"/></g>
+        <path d="M136 226q14 34 48 34M264 226q-14 34-48 34" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/>
+        <!-- подарок -->
+        <g id="gift">
+          <rect x="162" y="232" width="76" height="60" rx="5" fill="#f7b417"/>
+          <path d="M200 232v60M162 260h76" stroke="#b81a56" stroke-width="11"/>
+          <path d="M200 232c-30-4-34-32-14-30 12 2 14 18 14 30Zm0 0c30-4 34-32 14-30-12 2-14 18-14 30Z" fill="#b81a56"/>
+        </g>
+        <circle cx="166" cy="262" r="10" fill="#fff"/><circle cx="234" cy="262" r="10" fill="#fff"/>
+        <!-- голова -->
+        <g fill="#f07a1a"><circle cx="140" cy="92" r="17"/><circle cx="147" cy="62" r="17"/><circle cx="168" cy="38" r="17"/><circle cx="200" cy="28" r="17"/><circle cx="232" cy="38" r="17"/><circle cx="253" cy="62" r="17"/><circle cx="260" cy="92" r="17"/></g>
+        <g fill="#f7b417"><circle cx="140" cy="92" r="6"/><circle cx="147" cy="62" r="6"/><circle cx="168" cy="38" r="6"/><circle cx="200" cy="28" r="6"/><circle cx="232" cy="38" r="6"/><circle cx="253" cy="62" r="6"/><circle cx="260" cy="92" r="6"/></g>
+        <circle cx="200" cy="96" r="58" fill="#0d7a4f"/>
+        <path d="M186 140h28v32h-28z" fill="#fff"/>
+        <circle cx="200" cy="106" r="46" fill="#fff"/>
+        <path d="M154 104c0-34 22-48 46-48s46 14 46 48c-14-4-34-14-46-28-12 14-32 24-46 28Z" fill="#1b1a33"/>
+        <g fill="#1b1a33"><circle cx="183" cy="108" r="4.6"/><circle cx="217" cy="108" r="4.6"/></g>
+        <path d="M174 98q9-8 18-2M208 96q9-6 18 2" fill="none" stroke="#1b1a33" stroke-width="3.4" stroke-linecap="round"/>
+        <g fill="#f0532a"><circle cx="172" cy="125" r="9.5"/><circle cx="228" cy="125" r="9.5"/></g>
+        <path d="M192 133q8 7 16 0" fill="none" stroke="#d42a22" stroke-width="5" stroke-linecap="round"/>
+        <!-- бусы -->
+        <g fill="#f7b417"><circle cx="176" cy="164" r="5.5"/><circle cx="188" cy="170" r="5.5"/><circle cx="200" cy="172" r="5.5"/><circle cx="212" cy="170" r="5.5"/><circle cx="224" cy="164" r="5.5"/></g>
+      </svg>
+    </button>
+    <div id="burst" aria-hidden="true"></div>
+    <a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© участники OpenStreetMap</a>
+  </div>
+  <section id="sheet"><div id="body"></div></section>
+</main>
+<dialog id="org"></dialog>
+<script src="map-data.js"></script>
+<script src="quest.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
