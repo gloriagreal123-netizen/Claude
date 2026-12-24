@@ -26,7 +26,10 @@ self.addEventListener('fetch', e => {
     });
     e.waitUntil(net.catch(() => {}));
     if (!copy) return net;
-    const late = new Promise(ok => setTimeout(() => { slowUntil = Date.now() + 30000; ok(copy); }, 2500));
-    return Promise.race([net.catch(() => copy), late]);
+    let timer;
+    const late = new Promise(ok => { timer = setTimeout(() => { slowUntil = Date.now() + 30000; ok(copy); }, 2500); });
+    const first = await Promise.race([net.catch(() => copy), late]);
+    clearTimeout(timer);
+    return first;
   })());
 });

@@ -10,7 +10,7 @@
   /* ---------- сохранение: можно закрыть страницу и вернуться ---------- */
   const KEY = 'kirov-quest-1';
   const fresh = { stage: 'start', i: 0, hint: false, wide: 0 };
-  let S = { ...fresh, name: '', letter: Q.letter, prizes: Q.stops.map(() => '') };
+  let S = { ...fresh, name: '', letter: Q.letter, gifts: Q.stops.map(() => '') };
   try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
   S.i = clamp(Number(S.i) || 0, 0, N - 1);
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -282,6 +282,30 @@ ${label ? `<text>${esc(s.name)}</text>` : ''}`;
     return `background-image:url('${s.photo}');background-size:${s.size[0] * k}px;background-position:${px / 2 - s.frag.x * k}px ${px / 2 - s.frag.y * k}px`;
   };
 
+  /* ---------- призы: рисуем сами, обёртка в горошек, как дымковская юбка ---------- */
+  const ownPrize = i => (S.gifts[i] || '').trim();
+  const prizeName = i => ownPrize(i) || Q.stops[i].prize?.name || '';
+  function prizeArt(i) {
+    const p = Q.stops[i].prize || {}, [a, b] = p.wrap || ['#d42a22', '#f7b417'], own = ownPrize(i), name = prizeName(i);
+    const dot = (x, y, r = 6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r * .55}" fill="${b}"/>`;
+    if (!own && p.art === 'bar') {
+      const w = Math.max(104, name.length * 16 + 42), teeth = x => [0, 1, 2, 3, 4].map(n => `L${x + (x ? 7 : -7)} ${12 + n * 12}L${x} ${18 + n * 12}`).join('');
+      return `<svg class="prize bar" viewBox="-12 0 ${w + 24} 72" width="${w + 24}" height="72" aria-hidden="true">
+        <path d="M0 6${teeth(0)}V66H${w}V6Z" fill="${b}"/><path d="M${w} 6${teeth(w)}V66" fill="${b}"/>
+        <rect x="11" y="4" width="${w - 22}" height="64" rx="9" fill="${a}"/>
+        ${Array.from({ length: Math.floor((w - 30) / 17) }, (_, n, m = Math.floor((w - 30) / 17)) => { const x = w / 2 + (n - (m - 1) / 2) * 17; return dot(x, 15, 4.6) + dot(x, 57, 4.6); }).join('')}
+        <text x="${w / 2}" y="44.5" text-anchor="middle" fill="#fff">${esc(name)}</text></svg>`;
+    }
+    if (!own && p.art === 'lolly') return `<svg class="prize lolly" viewBox="0 0 84 116" width="84" height="116" aria-hidden="true">
+      <path d="M42 70V110" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M42 70V110" stroke="#8fd0f0" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="42" cy="42" r="40" fill="#fff"/><circle cx="42" cy="42" r="34" fill="${a}"/>
+      <path d="M42 42c0-9 13-9 13 1 0 14-24 15-25-2-1-20 32-23 36 0" fill="none" stroke="${b}" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M30 78l12-8 12 8-4 9H34Z" fill="${b}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`;
+    return `<svg class="prize box" viewBox="0 0 92 92" width="92" height="92" aria-hidden="true">
+      <rect x="8" y="32" width="76" height="56" rx="6" fill="${a}" stroke="#fff" stroke-width="4"/><path d="M46 32v56M8 58h76" stroke="${b}" stroke-width="11"/>
+      <path d="M46 32C16 28 12 2 32 4c12 2 14 18 14 28Zm0 0c30-4 34-30 14-28-12 2-14 18-14 28Z" fill="${b}" stroke="#fff" stroke-width="3"/></svg>`;
+  }
+
   /* ---------- экраны ---------- */
   const steps = () => `<ol class="steps" aria-label="Место ${S.i + 1} из ${N}">${Q.stops.map((s, i) =>
     `<li style="--c:${s.paint}" class="${i < S.i || i === S.i && S.stage === 'found' ? 'done' : i === S.i ? 'now' : ''}"></li>`).join('')}</ol>`;
@@ -306,9 +330,9 @@ ${label ? `<text>${esc(s.name)}</text>` : ''}`;
       <p>Он где-то рядом. Увидишь — покажи на него.</p>
       <div class="row">${S.wide < 2 ? btn('wider', 'Показать шире', 'ghost') : ''}${btn('hold', 'Нашла!', 'hold')}</div>
       <p class="note">«Нашла!» держит пару секунд тот, у кого призы</p>`,
-    found: s => `${steps()}
-      <h1 tabindex="-1">Есть! Приз твой</h1>
-      <p>${esc(s.story)}</p>
+    found: s => `${steps()}${prizeArt(S.i)}
+      <h1 tabindex="-1">${prizeName(S.i) ? `Твой приз: ${esc(prizeName(S.i))}` : 'Есть! Приз твой'}</h1>
+      <p>${esc(s.story)}${!ownPrize(S.i) && s.prize?.say ? ' ' + esc(s.prize.say) : ''}</p>
       <div class="row">${btn('next', S.i < N - 1 ? 'Следующая загадка' : 'Что дальше?')}</div>`,
     final: () => `
       <h1 tabindex="-1">${S.name ? esc(S.name) + ', ты нашла всё' : 'Ты нашла всё'}</h1>
@@ -375,7 +399,7 @@ ${label ? `<text>${esc(s.name)}</text>` : ''}`;
   function openOrg() {
     org.innerHTML = `<form method="dialog">
       <header><h2>Для того, кто вручает призы</h2><button class="link">Закрыть</button></header>
-      <p>Она этого видеть не должна. Всё сохраняется само, на этом телефоне.</p>
+      <p>Она этого видеть не должна. Всё сохраняется само, на этом телефоне. Название приза появится на экране, когда она найдёт деталь.</p>
       <p id="offline" hidden>Квест скачан: он откроется и без интернета. Сеть нужна только кнопке «Маршрут».</p>
       <label>Как её зовут<input name="name" value="${esc(S.name)}" autocomplete="off" placeholder="Можно оставить пустым"></label>
       <label>Слова в конце<textarea name="letter">${esc(S.letter)}</textarea></label>
@@ -383,7 +407,7 @@ ${label ? `<text>${esc(s.name)}</text>` : ''}`;
         <div class="pic" style="${thumb(s, 86)}"></div>
         <h3>${i + 1}. ${esc(s.name)}</h3>
         <p>${esc(s.look)}</p>
-        <label>Какой приз тут отдаю<input name="prize${i}" value="${esc(S.prizes[i] || '')}" autocomplete="off" placeholder="Заметка для себя"></label>
+        <label>Приз<input name="gift${i}" value="${esc(prizeName(i))}" autocomplete="off" placeholder="${esc(s.prize?.name || '')}"></label>
         <button class="link" value="jump${i}">Начать квест отсюда</button>
       </article>`).join('')}
       <button class="link danger" value="reset">Начать заново с первого экрана</button>
@@ -394,7 +418,7 @@ ${label ? `<text>${esc(s.name)}</text>` : ''}`;
   }
   org.addEventListener('input', e => {
     const { name, value } = e.target;
-    if (name.startsWith('prize')) S.prizes[+name.slice(5)] = value; else S[name] = value;
+    if (name.startsWith('gift')) { const i = +name.slice(4); S.gifts[i] = value.trim() === Q.stops[i].prize?.name ? '' : value; } else S[name] = value;
     save();
   });
   // Enter в поле не должен закрывать окно
